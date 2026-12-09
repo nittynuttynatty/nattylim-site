@@ -1239,10 +1239,11 @@ function drawMapView(){X.fillStyle=pc(0);X.fillRect(0,0,SW,SH);box(0,0,SW,SH);tx
  txt('FILLED = DONE',8,158,2);txt('BLINKING = YOU',8,170,2);txt(goalText(),8,190)}
 // ---------------- ending
 function endExit(){$('endUI').hidden=true;document.body.classList.remove('ending');state='play';C.focus({preventScroll:true})}
-function startEnding(){doFade(()=>{state='end';endT=0;sfx('done')})}
+let endY=null;function startEnding(){doFade(()=>{state='end';endT=0;endY=null;sfx('done')})}
 function drawEnd(){X.fillStyle=pc(3);X.fillRect(0,0,SW,SH);
  const L=['THE END','','NAT LIM','CREATIVE DESIGNER WHO BUILDS','SINGAPORE','','THANKS FOR PLAYING.'];
- const y0=Math.max(SH+6-endT*.6,14);L.forEach((s,i)=>{const y=Math.round(y0+i*12);if(y>-8&&y<SH)txt(s,(SW-tw(s,i?1:2))/2,y,i===0?1:0,i?1:2)})}
+ let avail=SH;const eu=$('endUI');if(!eu.hidden){const cr=C.getBoundingClientRect(),er=eu.getBoundingClientRect();if(cr.height)avail=Math.min(SH,Math.max(70,(er.top-cr.top)/cr.height*SH))}
+ const stop=Math.max(8,Math.round((avail-(L.length*12-4))/2)),want=Math.max(SH+6-endT*.6,stop);endY=endY==null||want>endY+20?want:endY+(want-endY)*.08;const y0=endY;L.forEach((s,i)=>{const y=Math.round(y0+i*12);if(y>-8&&y<SH)txt(s,(SW-tw(s,i?1:2))/2,y,i===0?1:0,i?1:2)})}
 function render(){X.setTransform(RS,0,0,RS,0,0);X.imageSmoothingEnabled=false;
  if(state==='boot'){X.fillStyle=pc(0);X.fillRect(0,0,SW,SH);return}
  if(state==='title')drawTitle();else if(state==='fly')drawFly();else if(state==='enc')drawEnc();else if(state==='battle'){drawBattle()}else if(state==='end')drawEnd();else{drawWorld()}ovEnd();
