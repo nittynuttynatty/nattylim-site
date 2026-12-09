@@ -1439,7 +1439,10 @@ $('nForm').addEventListener('submit',async e=>{e.preventDefault();const st=$('nS
 // chat lines (ephemeral: never stored)
 function addLine(name,text,sys){barLines.push({name,text,sys,at:Date.now()});barLines=barLines.slice(-60);drawLines()}
 function drawLines(){const lg=$('bLog'),atEnd=lg.scrollHeight-lg.scrollTop-lg.clientHeight<24;lg.innerHTML=barLines.map(l=>`<li class="${l.sys?'sys':''}">${l.sys?'':`<b style="color:${TCOLS[hsh(l.name)%6]}">${esc(l.name)}</b>`}${esc(l.text)}</li>`).join('');if(atEnd)lg.scrollTop=lg.scrollHeight}
-function liveText(){$('bLive').textContent=live?`● ${RTpeople.size+1} in the bar`:liveFail?'Live chat opens on the live site':'Connecting…';$('bLive').classList.toggle('on',live)}
+let VISITS=0;
+(()=>{if(!/(^|\.)nattylim\.com$/.test(location.hostname))return;let bump=false;const day=new Date().toISOString().slice(0,10);try{if(localStorage.getItem('nlVisitDay')!==day){bump=true;localStorage.setItem('nlVisitDay',day)}}catch(e){}
+ fetch(SB.base+'/rest/v1/rpc/nattylim_visit',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify({bump})}).then(r=>r.ok?r.json():0).then(n=>{VISITS=+n||0;liveText()}).catch(()=>{})})();
+function liveText(){const v=VISITS>=25?` · ${VISITS.toLocaleString()} dropped by`:'';$('bLive').textContent=(live?`● ${RTpeople.size+1} in the bar`:liveFail?'Live chat opens on the live site':'Connecting…')+(live?v:'');$('bLive').classList.toggle('on',live)}
 function loadSBjs(){return window.supabase?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.1/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function barJoin(){live=false;liveFail=false;liveText();const to=setTimeout(()=>{if(!live){liveFail=true;liveText()}},7000);
  try{await loadSBjs();if(!window.supabase)throw 0;if(!SBC)SBC=window.supabase.createClient(SB.base,SB.key,{auth:{persistSession:false}});
