@@ -1296,7 +1296,38 @@ function openVbox(src,poster,cap){const v=$('vboxV'),yt=$('vboxY');dlg=null;$('v
 function closeVbox(){const v=$('vboxV');v.pause();$('vboxP').hidden=true;$('vboxP').innerHTML='';$('vboxY').querySelector('iframe').src='about:blank';$('vbox').hidden=true;C.focus({preventScroll:true})}
 function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){step();acc-=1000/60}
  if(map!==lastMap){const first=lastMap==='';lastMap=map;{const wasBar=document.body.classList.contains('baron');document.body.classList.toggle('baron',map==='bar');if(map==='bar')enterBar();else if(wasBar)barLeave();if(map!=='home'){$('vinyl').hidden=true;if(spCtl)try{spCtl.pause()}catch(x){}}}resize();if(M().room){roomT=0;enterT=0;const g=GOALS.find(o=>o.room===map),n=g?g.items.length:0;showArea(M().name,[SUB[map],n?(g.items.every(i=>found.has(i))?'All '+n+' found':n+(n>1?' works':' work')+' inside'):''].filter(Boolean).join(' · '))}else{enterT=0;if(!first)showArea(map==='nz'?'Auckland':'Singapore',map==='nz'?'Where the broadcast work began':'Home')}}if(state==='play'&&!fadeDir&&roomT<999){roomT++;if(M().room){const k=roomT-20;if(k>=0&&k%4===0){const e=M().ents[k/4];if(e&&e.item)sfx('blip')}}}if(enterT>0&&!fadeDir&&state==='play')enterT--;
- render();hudTick();barVidTick();requestAnimationFrame(loop)}
+ demoTick();render();hudTick();barVidTick();requestAnimationFrame(loop)}
+// ---------------- attract mode: leave the island alone for a bit and it plays itself, like an arcade cabinet
+let idleAt=Date.now(),demo=null,demoMv=null,demoSwallow=0;
+const DEMO_AFTER=20000;
+function demoOK(){const a=document.activeElement;return state==='play'&&!dlg&&!menu&&!titled()&&!open('case')&&!open('slate')&&$('notes').hidden&&$('zbox').hidden&&$('vbox').hidden&&!document.hidden&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+function stopDemo(){if(!demo)return;demo=null;path=[];pathAct=null;$('demoTag').hidden=true;document.body.classList.remove('demo')}
+function demoWake(e){idleAt=Date.now();if(!demo)return;stopDemo();if(e&&e.type!=='mousemove'){demoSwallow=Date.now()+500;e.stopPropagation();if(e.cancelable)e.preventDefault()}}
+['pointerdown','keydown','wheel','touchstart'].forEach(n=>addEventListener(n,demoWake,{capture:true,passive:false}));
+addEventListener('click',e=>{if(Date.now()<demoSwallow){e.stopPropagation();e.preventDefault()}},true);
+addEventListener('mousemove',e=>{if(!demo){idleAt=Date.now();return}if(!demoMv)demoMv=[e.clientX,e.clientY];else if(Math.hypot(e.clientX-demoMv[0],e.clientY-demoMv[1])>40)demoWake(e)},{passive:true});
+document.addEventListener('visibilitychange',()=>{idleAt=Date.now();if(document.hidden)stopDemo()});
+function demoNext(){const m=M(),W=m.m[0].length,k=(x,y)=>y*W+x;demo.legs++;
+ // every few stops, wander through a door (never into the live bar, never onto the plane)
+ const doors=(m.doors||[]).filter(o=>o.to&&o.to!=='bar'&&!o.fly&&!o.msg&&MAPS[o.to]&&MAPS[o.to].entry);
+ if(doors.length&&demo.legs>=(m.room?3:4)&&Math.random()<.6){const o=doors[Math.floor(Math.random()*doors.length)];demo.legs=0;tapTile(o.x,o.y);tapFx=null;if(path.length||pathAct){demo.wait=50;return}}
+ // otherwise stroll up to something worth looking at. No interacting: a demo never opens or "finds" a work for you
+ const pois=m.ents.filter(e=>!gone(e)&&!e.enemy&&e.spr!=='plane'&&!(e.x===demo.lx&&e.y===demo.ly));
+ for(let n=0;n<8&&pois.length;n++){const e=pois[Math.floor(Math.random()*pois.length)],goals=new Set();
+  for(let i=0;i<(e.w||1);i++)for(const[dx,dy]of Object.values(DIRS)){const x=e.x+i+dx,y=e.y+dy;if(walkable(x,y)&&!(x===P.tx&&y===P.ty))goals.add(k(x,y))}
+  if(!goals.size)continue;const pth=bfs(goals);if(!pth||pth.length<2)continue;
+  P.sit=null;path=pth;pathAct=null;demo.look=e;demo.lx=e.x;demo.ly=e.y;tapFx={x:e.x,y:e.y,t:24};demo.wait=80+Math.floor(Math.random()*90);return}
+ // nothing nearby: just pick an open tile
+ for(let n=0;n<20;n++){const y=Math.floor(Math.random()*m.m.length),x=Math.floor(Math.random()*W);if(!walkable(x,y))continue;const pth=bfs(new Set([k(x,y)]));if(pth&&pth.length>2){path=pth;pathAct=null;tapFx={x,y,t:24};demo.wait=60;return}}
+ demo.wait=60}
+function demoTick(){
+ if(!demo){if(Date.now()-idleAt>DEMO_AFTER&&demoOK()&&!fadeDir&&!path.length&&!pathAct&&!P.moving){demo={wait:20,legs:0};demoMv=null;$('demoTag').hidden=false;document.body.classList.add('demo')}return}
+ if(fadeDir)return;
+ if(!demoOK()){stopDemo();idleAt=Date.now();return}
+ if(path.length||pathAct||P.moving)return;
+ if(demo.look){const e=demo.look,tx=Math.max(e.x,Math.min(e.x+(e.w||1)-1,P.tx));P.dir=P.ty===e.y?(P.tx<e.x?'right':'left'):dirTo(tx,e.y);if(e.cheer&&map==='bar')hostCheer();demo.look=null}
+ if(demo.wait>0){demo.wait--;return}
+ demoNext()}
 // ---------------- work index (Works tab) + case studies
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const W=id=>WORKS.find(w=>w.id===id),bySlug=s=>WORKS.find(w=>w.slug===s);
@@ -1604,4 +1635,6 @@ requestAnimationFrame(loop);
 }
 
 </script>
+<style>#demoTag{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;font-family:"Pixelify Sans",ui-monospace,monospace;font-size:15px;letter-spacing:1px;background:#15161C;color:#F3EBD8;border:2px solid #FF6FAE;padding:8px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}#demoTag b{color:#FF6FAE;font-weight:inherit;animation:demoBlink 1.2s steps(2,jump-none) infinite}@keyframes demoBlink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#demoTag b{animation:none}}</style>
+<div id="demoTag" hidden role="status"><b>▶</b> DEMO · tap anywhere to play</div>
 </body></html>
