@@ -322,7 +322,7 @@ body.ending .hud,body.ending .bchat{display:none!important}
 <canvas id="scr" width="240" height="216" tabindex="0" role="img" aria-label="nattylim: a top-down pixel game version of Nat Lim's portfolio. Click or tap to walk, and click anything to explore."></canvas>
 <div class="hud" id="hud">
  <div class="tl"><div class="who pnl"><b>NAT LIM</b><span>Creative designer who builds</span><div class="gems mono" id="gems" aria-live="polite"></div></div></div>
- <div class="tr"><div class="mini"><canvas id="mini" width="72" height="72" aria-hidden="true"></canvas><b>N</b></div><div class="quest pnl"><span class="mono">Quest</span><b id="quest"></b></div><nav class="nav" aria-label="Quick travel"><button class="hb pnl" id="nHome" type="button">Home</button><button class="hb pnl" id="nBar" type="button">The Bar</button><button class="hb pnl" id="nWorks" type="button">Works</button><button class="hb pnl" id="sBtn" type="button" aria-label="Sound on or off">♪</button></nav></div>
+ <div class="tr"><div class="mini"><canvas id="mini" width="72" height="72" aria-hidden="true"></canvas><b>N</b></div><div class="quest pnl"><span class="mono">Quest</span><b id="quest"></b></div><nav class="nav" aria-label="Quick travel"><button class="hb pnl" id="nHome" type="button">Home</button><button class="hb pnl" id="nBar" type="button">The Bar</button><button class="hb pnl" id="nWorks" type="button">Works</button><button class="hb pnl" id="nTimes" type="button">Times</button><button class="hb pnl" id="sBtn" type="button" aria-label="Sound on or off">♪</button></nav></div>
  <button class="prompt pnl off" id="prompt" type="button"><i id="pK">A</i><span id="pT"></span></button>
  <div class="br"><button class="hb leave" id="leaveBtn" type="button" hidden>Leave house <span aria-hidden="true">↓</span></button><button class="hb pnl" id="mBtn" type="button">Menu <kbd>Enter</kbd></button></div>
  <div class="area" id="area" aria-live="polite"><b id="aT"></b><span id="aS"></span></div>
@@ -346,7 +346,7 @@ body.ending .hud,body.ending .bchat{display:none!important}
 </section>
 <div class="volpop" id="volPop" hidden role="dialog" aria-label="Volume"><span>Volume</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"><button type="button" id="vMute">Sound off</button></div><aside class="vinyl" id="vinyl" hidden aria-label="Turntable"><div class="vtop"><b>Nat's playlist</b><button type="button" id="vX" aria-label="Close">×</button></div><div class="vtabs" role="tablist"><button type="button" role="tab" id="vtSp" aria-selected="true">Nat's playlist</button><button type="button" role="tab" id="vtRec" aria-selected="false">On the deck</button></div><div id="vSp"></div><div id="vRec" hidden><p id="vState"></p><div class="vctl"><button type="button" class="vplay" id="vPrev" aria-label="Previous record">‹</button><button type="button" class="vplay" id="vPlay" aria-label="Play or pause">▶</button><button type="button" class="vplay" id="vNext" aria-label="Next record">›</button></div><label class="vvol"><span aria-hidden="true">🔉</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"></label><a class="vsp" href="https://open.spotify.com/playlist/73VfPMgK62W8bLMmkBXWbc" target="_blank" rel="noopener">Nat's playlist ↗</a><ol id="vList"></ol></div></aside>
 <section class="title" id="title" aria-labelledby="hT">
- <nav class="ttop" aria-label="Main"><a href="#work" id="navWork">Work</a><a href="#bar" id="navBoard">The Bar</a><a class="ct" href="#contact" id="navContact">Contact</a></nav>
+ <nav class="ttop" aria-label="Main"><a href="#work" id="navWork">Work</a><a href="#bar" id="navBoard">The Bar</a><a href="#times" id="navTimes">Island Times</a><a class="ct" href="#contact" id="navContact">Contact</a></nav>
  <p class="eyebrow mono">Nat Lim · Creative designer who builds</p>
  <h1 id="hT">nattylim</h1>
  <p class="line">Live sport graphics, films and AI visuals, plus the things I build after hours.</p>
@@ -657,7 +657,7 @@ function genIsle(id,cols){const I=ISLES[id],B=I.slots.filter(o=>!o.airport),air=
  for(let r=0;r<rows;r++)rect(m,2,2+r*5+4,iw,1,'#');
  for(let r=0;r<rows;r++)if(cols>1)m[2+r*5][2+sw]=',';
  const az=air?(cols>=4?10:8):0,pw=iw-az,fx=2+Math.floor(pw/2)-1;
- rect(m,fx-1,p0,4,ph,'#');m[p0][fx]='|';m[p0][fx+1]='|';m[p0+1][fx]='|';m[p0+1][fx+1]='|';facs.push({k:'fountain',x:fx,y:p0});
+ rect(m,fx-1,p0,4,ph,'#');m[p0][fx]='|';m[p0][fx+1]='|';m[p0+1][fx]='|';m[p0+1][fx+1]='|';facs.push({k:'stand',x:fx,y:p0});
  ents.push({x:fx-1,y:p0+1,spr:'bench',seat:1,talk:[]},{x:fx+2,y:p0+1,spr:'bench',seat:1,talk:[]});
  for(let y=p0;y<p0+ph;y++)for(let x=2;x<2+pw;x++)if(m[y][x]==='.'&&((x*7+y*3)%5===0))m[y][x]=(x+y)%4?',':'T';
  if(air){const ax=2+pw;rect(m,ax,p0,az-2,1,'a');rect(m,ax,p0+1,az-2,1,'=');rect(m,ax,p0+2,az-2,1,'_');const bx=2+iw-5;facs.push({k:'tower',x:bx,y:p0});labels.push({x:bx+4,y:p0,lab:air.lab,k:air.k});[[3,0],[4,0],[3,1],[4,1],[3,2],[4,2]].forEach(([dx,dy])=>m[p0+dy][bx+dx]='|');apx=ax+1;pos[air.k]=[apx,p0+1]}
@@ -722,7 +722,15 @@ const FACDYN={bar:(ox,oy)=>{for(let i=1;i<80;i+=5){X.fillStyle=((i/5|0)+(t>>5))%
  fountain:(ox,oy)=>{const k=(t>>3)%4;X.fillStyle='#cfeeff';X.fillRect(ox+6+k,oy+13,6,.5);X.fillRect(ox+18-k,oy+20,6,.5);X.fillStyle='#bfe6ff';for(let i=0;i<4;i++){const a=((t>>2)+i*5)%16;X.fillRect(ox+15+(i%2?a/3:-a/3),oy+2+a,1.5,1.5)}},
  tower:(ox,oy)=>{X.fillStyle=(t>>4)%2?'#ff3b3b':'#5a1a1a';X.fillRect(ox+63,oy-18,3,2);const f=(t>>3)%2;X.fillStyle='#ef7a3a';X.fillRect(ox+76.5,oy-4,3,3);X.fillStyle='#ffffff';X.fillRect(ox+79.5,oy-3+f,3,2)},
  bach:(ox,oy)=>{X.fillStyle=(t>>4)%3?'rgba(255,214,90,.55)':'rgba(255,233,160,.7)';X.fillRect(ox+7,oy+11,8,5.5)}};
-function drawFacades(cx,cy){(M().facs||[]).forEach(f=>{const ox=f.x*TS-cx,oy=f.y*TS-cy;if(ox>SW+40||ox<-120||oy>SH+40||oy<-100)return;const r=(a,b,w,h,c)=>{X.fillStyle=c;X.fillRect(ox+a,oy+b,w,h)};r(2,46,78,4,'rgba(0,0,0,.18)');if(HIF[f.k]){hipDraw('F_'+f.k,ox,oy);if(FACDYN[f.k])FACDYN[f.k](ox,oy)}else rart(FAC[f.k],ox,oy)})}
+// ---------------- The Island Times newsstand (where the fountain used to be)
+function drawStand(r,ox,oy){const T=(s,x,y,c)=>txt(s,ox+x,oy+y,c);r(-2,30,36,3,'rgba(0,0,0,.2)');
+ r(0,6,32,24,'#2c6a4d');r(0,6,32,2,'#3f8a66');r(0,28,32,2,'#1f4a36');
+ r(-3,-4,38,4,'#1d2a24');for(let i=0;i<8;i++){const c=i%2?'#f4ead2':'#d8453b';r(-3+i*4.75,0,4.75,6,c);r(-3+i*4.75+.75,6,3.25,2,c)}
+ r(-1,-15,34,11,'#f4ead2');r(-1,-15,34,1,'#ffffff');r(-1,-5,34,1,'#c9bfa6');r(-1,-15,1,11,'#1d2a24');r(32,-15,1,11,'#1d2a24');T('TIMES',2,-13,'#1a1a1a');
+ r(3,9,26,9,'#163326');r(5,13,8,5,'#f4ead2');r(6,14,6,1,'#9a9a9a');r(6,16,4,1,'#9a9a9a');r(15,12,7,6,'#efe6cf');r(16,13,5,1,'#d8453b');r(16,15,3,2,'#7ab3d9');r(23,13,5,5,'#f4ead2');r(24,14,3,1,'#1a1a1a');
+ r(3,20,26,8,'#244f3b');[[5,'#f4ead2'],[12,'#efe6cf'],[19,'#f4ead2']].forEach(([x,c])=>{r(x,21,6,7,c);r(x+1,22,4,1,'#1a1a1a');r(x+1,24,4,2,'#7ab3d9');r(x+1,27,3,0.5,'#9a9a9a')});
+ if((t>>4)%2){r(35,-14,21,9,'#d8453b');T('NEW',37,-13,'#fff8e8')}}
+function drawFacades(cx,cy){(M().facs||[]).forEach(f=>{const ox=f.x*TS-cx,oy=f.y*TS-cy;if(ox>SW+40||ox<-120||oy>SH+40||oy<-100)return;const r=(a,b,w,h,c)=>{X.fillStyle=c;X.fillRect(ox+a,oy+b,w,h)};r(2,46,78,4,'rgba(0,0,0,.18)');if(f.k==='stand'){drawStand(r,ox,oy);return}if(HIF[f.k]){hipDraw('F_'+f.k,ox,oy);if(FACDYN[f.k])FACDYN[f.k](ox,oy)}else rart(FAC[f.k],ox,oy)})}
 // room props drawn by hand (16px cells; w = cells wide)
 const PROP={
  turntable(r){r(0,7,16,9,'#8a5a3c');r(1,8,14,1,'#a06a46');r(1,3,14,4,'#d9d2c5');r(3,2,9,4,'#1a1a1a');r(6,3,3,2,'#f48c72');r(13,1,1,5,'#8a8f99');if(vinyl)r(3+((t>>2)%8),3,1,1,'#555')},
@@ -1098,7 +1106,7 @@ let fade=0,fadeDir=0,fadeCb=null;
 function doFade(cb){fadeDir=1;fadeCb=cb}
 function warp(to,x,y,d){doFade(()=>{place(to,x,y,d);save()})}
 const lines0=e=>{const l=typeof e.talk==='function'?e.talk():e.talk;return Array.isArray(l)?l:[]};
-function interact(eo){const[dx,dy]=DIRS[P.dir];let x=P.tx+dx,y=P.ty+dy;if(!eo&&P.sit&&P.sit.cx!=null){const[sx2,sy2]=DIRS[P.sit.face];x=P.sit.cx+sx2;y=P.sit.cy+sy2}const e=eo||entAt(x,y);
+function interact(eo){const[dx,dy]=DIRS[P.dir];let x=P.tx+dx,y=P.ty+dy;if(!eo&&P.sit&&P.sit.cx!=null){const[sx2,sy2]=DIRS[P.sit.face];x=P.sit.cx+sx2;y=P.sit.cy+sy2}if(!eo){const sf=(M().facs||[]).find(f=>f.k==='stand');if(sf&&x>=sf.x&&x<=sf.x+1&&y>=sf.y&&y<=sf.y+1){openTimes();return}}const e=eo||entAt(x,y);
  if(e){if(e.enemy){startBattle(e);return}if(e.heal){me.hp=me.max;me.kopi=3;save()}if(e.spr==='uncle'&&!seen.has('uncle')){seen.add('uncle');save()}if(e.face){e.face={up:'down',down:'up',left:'right',right:'left'}[P.dir]}if(e.seat||e.sit||e.draw==='togo'||e.draw==='cushions'||e.draw==='chair2'){const w=e.w||1,co=w>1?Math.min(w-1,Math.max(0,P.tx-e.x)):0;P.sit={cx:e.x+co,cy:e.y,x:e.x*TS+co*TS,y:e.y*TS-(e.sy!=null?e.sy:e.draw==='togo'?2:e.draw==='chair2'?3:4),face:e.sface||(e.draw==='togo'?'up':'down')};if(lines0(e).length)say(lines0(e));return}if(e.vinyl){audioInit();showVinyl(true);if(EMBED_OK){spWant=true;if(spCtl)spCtl.play();say(['Nat\'s playlist is on. Skip to any song.']);return}if(!vinyl){vinyl=true;if(muted)setMute(false);vShowTab('rec')}say(['Needle down. City pop, of course.']);return}if(e.records){showVinyl(true)}if(e.play){openVbox(e.play,e.poster,e.cap);return}if(e.pics){openPics(e.pics);return}if(e.cheer){doCheer();return}if(e.open==='notes'){openNotes();return}if(e.open){openSlate(e.open);return}let lines=typeof e.talk==='function'?e.talk():e.talk;
   if(lines&&lines.ask){say([lines.ask],{ask:true,yes:lines.yes,choices:lines.choices,pick:lines.pick});return}
   if(e.item){const id=e.item;if(!found.has(id)){found.add(id);save();openCard(id,()=>{toast('FOUND '+found.size+'/'+WORKS.length);if(found.size===WORKS.length)setTimeout(()=>{sfx('done');say(['ALL '+WORKS.length+' WORKS FOUND!','Thanks for visiting the island.'],{onEnd:startEnding})},200)})}else openCard(id);return}
@@ -1140,11 +1148,11 @@ function tryStep(d){const[dx,dy]=DIRS[d],nx=P.tx+dx,ny=P.ty+dy,door=(M().doors||
 // ---------------- tap / click to walk
 let nearItem=null,path=[],pathAct=null,CAM={cx:0,cy:0},tapFx=null;
 function dirTo(x,y){return x>P.tx?'right':x<P.tx?'left':y>P.ty?'down':'up'}
-function doAct(a){if(a.plane){const e=a.plane,w=e.w||2,tx=Math.max(e.x,Math.min(e.x+w-1,P.tx));P.dir=P.ty===e.y?(P.tx<e.x?'right':'left'):dirTo(tx,e.y);interact();return}P.dir=dirTo(a.x,a.y);const door=(M().doors||[]).find(o=>o.x===a.x&&o.y===a.y);if(door){tryStep(P.dir);return}interact()}
+function doAct(a){if(a.stand){const sf=a.stand;P.dir=P.ty>sf.y+1?'up':P.ty<sf.y?'down':P.tx<sf.x?'right':'left';openTimes();return}if(a.plane){const e=a.plane,w=e.w||2,tx=Math.max(e.x,Math.min(e.x+w-1,P.tx));P.dir=P.ty===e.y?(P.tx<e.x?'right':'left'):dirTo(tx,e.y);interact();return}P.dir=dirTo(a.x,a.y);const door=(M().doors||[]).find(o=>o.x===a.x&&o.y===a.y);if(door){tryStep(P.dir);return}interact()}
 function bfs(goals){const m=M().m,H=m.length,W=m[0].length,k=(x,y)=>y*W+x,prev=new Map([[k(P.tx,P.ty),null]]),q=[[P.tx,P.ty]];
  while(q.length){const[x,y]=q.shift();if(goals.has(k(x,y))){const out=[];let c=k(x,y);while(prev.get(c)){const[pk,d]=prev.get(c);out.unshift(d);c=pk}return out}
   for(const d in DIRS){const[dx,dy]=DIRS[d],nx=x+dx,ny=y+dy;if(prev.has(k(nx,ny))||!walkable(nx,ny))continue;prev.set(k(nx,ny),[k(x,y),d]);q.push([nx,ny])}}return null}
-function tapTile(tx,ty){{const tw=(M().facs||[]).find(f=>f.k==='tower'),pl=M().ents.find(e=>e.spr==='plane');if(tw&&pl&&tx>=tw.x+2&&tx<=tw.x+5&&ty>=tw.y-3&&ty<=tw.y+2){tx=pl.x;ty=pl.y}}if(P.sit&&P.sit.cx!=null){const e0=(()=>{const b=entAt(tx,ty+1);return entAt(tx,ty)||(b&&b.draw?b:null)})();if(e0&&!e0.sit&&!e0.seat&&Array.from({length:e0.w||1},(_,i)=>Math.abs(e0.x+i-P.sit.cx)+Math.abs(e0.y-P.sit.cy)).some(d=>d===1)){interact(e0);return}}const m=M().m,W=m[0].length,k=(x,y)=>y*W+x;{const b=entAt(tx,ty+1);if(!entAt(tx,ty)&&b&&((b.item&&!found.has(b.item))||b.draw))ty++}
+function tapTile(tx,ty){{const sf=(M().facs||[]).find(f=>f.k==='stand');if(sf&&tx>=sf.x-1&&tx<=sf.x+2&&ty>=sf.y-1&&ty<=sf.y+1&&!(walkable(tx,ty)&&ty>sf.y+1)){const W0=M().m[0].length,g=new Set();for(let yy=sf.y;yy<=sf.y+1;yy++)for(let xx=sf.x;xx<=sf.x+1;xx++)Object.values(DIRS).forEach(([dx,dy])=>{const x=xx+dx,y=yy+dy;if((x===P.tx&&y===P.ty)||walkable(x,y))g.add(y*W0+x)});const pth=bfs(g);if(pth){P.sit=null;path=pth;pathAct={stand:sf};tapFx={x:sf.x,y:sf.y,t:24};return}}}{const tw=(M().facs||[]).find(f=>f.k==='tower'),pl=M().ents.find(e=>e.spr==='plane');if(tw&&pl&&tx>=tw.x+2&&tx<=tw.x+5&&ty>=tw.y-3&&ty<=tw.y+2){tx=pl.x;ty=pl.y}}if(P.sit&&P.sit.cx!=null){const e0=(()=>{const b=entAt(tx,ty+1);return entAt(tx,ty)||(b&&b.draw?b:null)})();if(e0&&!e0.sit&&!e0.seat&&Array.from({length:e0.w||1},(_,i)=>Math.abs(e0.x+i-P.sit.cx)+Math.abs(e0.y-P.sit.cy)).some(d=>d===1)){interact(e0);return}}const m=M().m,W=m[0].length,k=(x,y)=>y*W+x;{const b=entAt(tx,ty+1);if(!entAt(tx,ty)&&b&&((b.item&&!found.has(b.item))||b.draw))ty++}
  const e=entAt(tx,ty),door=(M().doors||[]).find(o=>o.x===tx&&o.y===ty);let goals=new Set(),act=null;
  if(e||door){act={x:door?tx:e.x,y:door?ty:e.y};const cells=e&&(e.w||1)>1?Array.from({length:e.w},(_,i)=>[e.x+i,e.y]):[[act.x,act.y]];cells.forEach(([cx,cy])=>Object.values(DIRS).forEach(([dx,dy])=>{const x=cx+dx,y=cy+dy;if((x===P.tx&&y===P.ty)||walkable(x,y))goals.add(k(x,y))}));
   if(e&&(e.w||1)>1)act=null}
@@ -1300,7 +1308,7 @@ function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){step
 // ---------------- attract mode: leave the island alone for a bit and it plays itself, like an arcade cabinet
 let idleAt=Date.now(),demo=null,demoMv=null,demoSwallow=0;
 const DEMO_AFTER=20000;
-function demoOK(){const a=document.activeElement;return state==='play'&&!dlg&&!menu&&!titled()&&!open('case')&&!open('slate')&&$('notes').hidden&&$('zbox').hidden&&$('vbox').hidden&&!document.hidden&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+function demoOK(){const a=document.activeElement;return state==='play'&&!dlg&&!menu&&!titled()&&!open('case')&&!open('slate')&&$('notes').hidden&&$('times').hidden&&$('zbox').hidden&&$('vbox').hidden&&!document.hidden&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function stopDemo(){if(!demo)return;demo=null;path=[];pathAct=null;$('demoTag').hidden=true;document.body.classList.remove('demo')}
 function demoWake(e){idleAt=Date.now();if(!demo)return;stopDemo();if(e&&e.type!=='mousemove'){demoSwallow=Date.now()+500;e.stopPropagation();if(e.cancelable)e.preventDefault()}}
 ['pointerdown','keydown','wheel','touchstart'].forEach(n=>addEventListener(n,demoWake,{capture:true,passive:false}));
@@ -1404,7 +1412,7 @@ $('prompt').onclick=()=>{audioInit();pressQ.push('a')};
 $('dlgEl').addEventListener('click',e=>{if(e.target.closest('#dSkip')){pressQ.push('start');return}const a=e.target.closest('[data-a]');if(a){if(dlg)dlg.sel=+a.dataset.a;pressQ.push('a');return}pressQ.push('a')});
 // keep Tab inside an open overlay
 addEventListener('keydown',e=>{if(e.key!=='Tab')return;const o=open('case')?$('case'):open('slate')?$('slate'):null;if(!o)return;const f=[...o.querySelectorAll('a[href]:not([hidden]),button:not([hidden]),video[controls]')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
-function route(){const h=location.hash;
+function route(){const h=location.hash;if(h.startsWith('#times')){if(window.openTimes)openTimes(decodeURIComponent(h.split('/')[1]||''),true);return}if($('times')&&!$('times').hidden&&window.closeTimes)closeTimes(true);
  if(h.startsWith('#work/')){const w=bySlug(decodeURIComponent(h.slice(6)));if(w){if(!open('case')||$('cT').textContent!==w.t)openCase(w.id,open('slate')?'index':'link');return}}
  if(open('case'))closeCase(true);
  const tab=h==='#work'?'works':h==='#contact'?'contact':h==='#map'?'map':h==='#about'?'about':null;if(h==='#bar'||h==='#kopitiam'){if(open('slate'))$('slate').classList.remove('on');goBar();return}
@@ -1637,4 +1645,63 @@ requestAnimationFrame(loop);
 </script>
 <style>#demoTag{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;font-family:"Pixelify Sans",ui-monospace,monospace;font-size:15px;letter-spacing:1px;background:#15161C;color:#F3EBD8;border:2px solid #FF6FAE;padding:8px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}#demoTag b{color:#FF6FAE;font-weight:inherit;animation:demoBlink 1.2s steps(2,jump-none) infinite}@keyframes demoBlink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#demoTag b{animation:none}}</style>
 <div id="demoTag" hidden role="status"><b>▶</b> DEMO · tap anywhere to play</div>
+<style>
+.times{position:fixed;inset:0;z-index:70;background:rgba(6,8,10,.8);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 12px 60px}
+.tpaper{max-width:1040px;margin:0 auto;background:#efe9dc;color:#1a1a1a;padding:18px 30px 28px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.ttools{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.tbtn,.times select{font:13px/1 "Pixelify Sans",ui-monospace,monospace;color:#1a1a1a;background:transparent;border:1.5px solid #1a1a1a;padding:7px 12px;border-radius:999px;cursor:pointer}
+.times select{appearance:none;-webkit-appearance:none;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%231a1a1a'/%3E%3C/svg%3E") no-repeat right 10px center}
+.tmast{text-align:center;border-bottom:4px double #1a1a1a;padding-bottom:12px;margin:8px 0 22px}
+.tmeta{font:12px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;padding:7px 0;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.tmast h2{font:700 clamp(44px,9.4vw,104px)/.92 "Pixelify Sans",ui-monospace,monospace;margin:6px 0 8px}
+.tsub{font:italic 16px/1.4 Georgia,"Times New Roman",serif;margin:0}
+.tart img{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #1a1a1a;background:#1a1a1a}
+.tk{font:12px/1.3 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#b3261e;margin:0}
+.th{font:700 32px/1.06 "Pixelify Sans",ui-monospace,monospace;margin:6px 0 10px}
+.tb{font:16px/1.55 Georgia,"Times New Roman",serif;margin:0 0 12px}
+.tsteal{background:#1a1a1a;color:#efe9dc;padding:11px 13px;font:15px/1.45 Georgia,"Times New Roman",serif;margin:0 0 10px}
+.tsteal b{display:block;font:12px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.14em;color:#f2c230;margin-bottom:5px;font-weight:400}
+.tsrc{font:13px/1.3 "Pixelify Sans",ui-monospace,monospace;color:#1a1a1a;text-decoration:underline;text-underline-offset:3px}
+.tlead{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start;padding-bottom:22px;border-bottom:1.5px solid #1a1a1a;margin-bottom:22px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.tgrid article{padding:0 18px;border-left:1px solid #1a1a1a}.tgrid article:first-child{padding-left:0;border-left:0}.tgrid article:last-child{padding-right:0}
+.tgrid .th{font-size:22px}.tgrid .tb{font-size:15px}.tgrid .tart{margin-bottom:12px}
+.tsubbox{margin-top:28px;border:2px solid #1a1a1a;padding:18px;text-align:center}
+.tsubbox h3{font:700 26px/1.1 "Pixelify Sans",ui-monospace,monospace;margin:0 0 4px}.tsubbox p{font:15px/1.45 Georgia,serif;margin:0 0 12px}
+.trow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.trow input{font:16px Georgia,serif;padding:10px 12px;border:2px solid #1a1a1a;background:#fff8ec;color:#1a1a1a;min-width:0;width:min(320px,100%)}
+.tgo{font:15px/1 "Pixelify Sans",ui-monospace,monospace;background:#b3261e;color:#fff8ec;padding:12px 18px;border:2px solid #1a1a1a}
+.tmsg{min-height:1.4em;margin:10px 0 0!important;font-style:italic}
+.tfoot{margin-top:16px;font:13px/1.5 Georgia,serif;color:#5a554b;text-align:center}
+@media (max-width:760px){.tpaper{padding:14px 16px 22px}.tlead,.tgrid{grid-template-columns:1fr}.tgrid article{padding:18px 0 0;border-left:0;border-top:1px solid #1a1a1a;margin-top:18px}.tgrid article:first-child{margin-top:0;border-top:0;padding-top:0}.th{font-size:26px}.tmeta{flex-direction:column;gap:4px;text-align:center}}
+</style>
+<section class="times" id="times" role="dialog" aria-modal="true" aria-labelledby="tT" hidden>
+ <div class="tpaper">
+  <div class="ttools"><label class="sr" for="tPick" style="position:absolute;left:-9999px">Choose an issue</label><select id="tPick"></select><button class="tbtn" id="tCopy" type="button">Copy link</button><button class="tbtn" id="tX" type="button">Close ✕</button></div>
+  <header class="tmast"><p class="tmeta"><span id="tNo"></span><span id="tWeek"></span><span>Free every Monday</span></p><h2 id="tT">The Island Times</h2><p class="tsub">The week’s best sports sponsorship creative, and how to steal the idea.</p></header>
+  <div id="tBody"><p class="tb">Fetching this week’s paper…</p></div>
+  <form class="tsubbox" id="tForm" novalidate><h3>Get it every Monday</h3><p>One short email a week with the new paper. Nothing else. Unsubscribe anytime.</p><div class="trow"><input id="tEmail" type="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email" required><button class="tgo" type="submit">Subscribe</button></div><p class="tmsg" id="tMsg" role="status" aria-live="polite"></p></form>
+  <footer class="tfoot">Put together by Nat Lim. Illustrations are original. Every campaign belongs to its brand and agency, and each story links to its source.</footer>
+ </div>
+</section>
+<script>
+(()=>{const $t=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let idx=null,cur=null,was=null;
+async function loadIdx(){if(idx)return idx;const r=await fetch('times/index.json',{cache:'no-cache'});idx=(await r.json()).issues;$t('tPick').innerHTML=idx.map(i=>`<option value="${esc(i.id)}">No. ${String(i.no).padStart(2,'0')} · ${esc(i.week)}</option>`).join('');return idx}
+function story(s,base,lead){return `<article class="${lead?'tlead':''}"><div class="tart"><img src="${base+esc(s.img)}" alt="${esc(s.alt)}" loading="lazy" width="${lead?1152:960}" height="${lead?648:720}"></div><div><p class="tk">${esc(s.kicker)}</p><h3 class="th">${esc(s.title)}</h3><p class="tb">${esc(s.body)}</p><p class="tsteal"><b>STEAL THIS</b>${esc(s.steal)}</p><a class="tsrc" href="${esc(s.link)}" target="_blank" rel="noopener">See the real thing at ${esc(s.src)} ↗</a></div></article>`}
+async function show(id){const list=await loadIdx();const it=list.find(i=>i.id===id)||list[0];if(!it)return;cur=it.id;$t('tPick').value=it.id;$t('tNo').textContent='No. '+String(it.no).padStart(2,'0');$t('tWeek').textContent=it.week;
+ const base='times/'+it.id+'/';try{const d=await (await fetch(base+'issue.json',{cache:'no-cache'})).json();const[l,...rest]=d.stories;$t('tBody').innerHTML=story(l,base,true)+`<div class="tgrid">${rest.map(s=>story(s,base,false)).join('')}</div>`}catch(e){$t('tBody').innerHTML='<p class="tb">The paper boy got lost. Try again in a moment.</p>'}}
+window.openTimes=(id,fromRoute)=>{const T=$t('times');if(T.hidden){if(typeof state!=='undefined'&&state==='play'){was='play';state='card'}T.hidden=false;T.scrollTop=0;try{sfx('sel')}catch(e){}}
+ show(id||'').then(()=>{const h='#times'+(id?'/'+cur:'');if(!fromRoute&&location.hash!==h)history.pushState(null,'',h)});if(localStorage.getItem('itSub')==='1')$t('tMsg').textContent='You’re on the list. See you Monday.';setTimeout(()=>$t('tX').focus({preventScroll:true}),40)};
+window.closeTimes=viaRoute=>{const T=$t('times');if(T.hidden)return;T.hidden=true;if(was&&typeof state!=='undefined'&&state==='card')state=was;was=null;if(!viaRoute&&location.hash.startsWith('#times'))history.replaceState(null,'',location.pathname+location.search);try{C.focus({preventScroll:true})}catch(e){}};
+$t('tX').onclick=()=>closeTimes();$t('times').addEventListener('click',e=>{if(e.target.id==='times')closeTimes()});
+$t('tPick').onchange=e=>{show(e.target.value).then(()=>history.replaceState(null,'','#times/'+cur))};
+$t('tCopy').onclick=()=>{const u=location.origin+location.pathname+'#times/'+cur;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$t('tCopy').textContent='Copied ✓';setTimeout(()=>$t('tCopy').textContent='Copy link',1600)}).catch(()=>prompt('Copy this link',u))};
+addEventListener('keydown',e=>{if($t('times').hidden)return;if(e.key==='Escape'){e.preventDefault();closeTimes()}e.stopPropagation()},true);
+$t('nTimes').onclick=()=>openTimes();if(location.hash.startsWith('#times'))openTimes(decodeURIComponent(location.hash.split('/')[1]||''),true);
+$t('tForm').addEventListener('submit',async e=>{e.preventDefault();const v=$t('tEmail').value.trim(),m=$t('tMsg'),b=e.target.querySelector('button');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='That email doesn’t look quite right.';return}
+ b.disabled=true;m.textContent='Sending…';try{const r=await fetch(SB.base+'/rest/v1/rpc/island_times_subscribe',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_email:v})});const j=r.ok?await r.json():null;
+ if(j==='ok'){localStorage.setItem('itSub','1');m.textContent='You’re in! The next paper lands in your inbox on Monday.';$t('tEmail').value=''}else if(j==='invalid')m.textContent='That email doesn’t look quite right.';else if(j==='busy')m.textContent='Lots of signups right now. Try again in a minute?';else m.textContent='Couldn’t reach the paper boy. Try again?'}catch(err){m.textContent='Couldn’t reach the paper boy. Try again?'}b.disabled=false});
+})();
+</script>
 </body></html>
