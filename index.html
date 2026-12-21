@@ -90,6 +90,28 @@ body.titled .hud{opacity:0;visibility:hidden}
 .btn.pri:hover{box-shadow:0 0 0 4px rgba(126,224,255,.35)}
 .thint{margin-top:22px;color:var(--mute)}
 @media(max-width:760px){.title{justify-content:flex-end;background:linear-gradient(0deg,rgba(8,11,12,.95) 0%,rgba(8,11,12,.8) 55%,rgba(8,11,12,.2) 100%)}.cta .btn{flex:1 1 100%}.title p.line{font-size:18px}}
+
+/* ---- arcade start screen */
+.title.arcade{background:#0b1640;justify-content:center;align-items:center;text-align:center;gap:0;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-shadow:2px 2px 0 #000}
+#tSky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;z-index:-1}
+.arcade .ahi{position:absolute;top:max(22px,calc(env(safe-area-inset-top) + 10px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 14px "Pixelify Sans",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.arcade .ahi span{color:#f6d33c}.arcade .ahi b{color:#fff;font-weight:700;letter-spacing:.14em}
+.arcade .eyebrow{color:#9fd0ea;margin:0 0 12px;font-size:12px;letter-spacing:.14em}
+.arcade h1{color:#fff7e6;text-shadow:4px 4px 0 #000}
+.arcade p.line{margin:16px auto 0;max-width:520px;font-size:clamp(15px,1.8vw,19px);color:#dfe7ff}
+.arcade .cta{flex-direction:column;align-items:center;gap:6px;margin-top:clamp(30px,7vh,64px)}
+.astart{all:unset;cursor:pointer;font:700 clamp(38px,6.4vw,76px)/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#f6d33c;text-shadow:4px 4px 0 #000;padding:4px 10px}
+.astart:hover,.astart:focus-visible{color:#fff36b;outline:none;transform:translateY(-1px)}
+.arcade .thint{margin:4px 0 0;color:#fff;font:700 clamp(15px,1.9vw,22px) "Pixelify Sans",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;animation:ablink 1.1s steps(1) infinite}
+@keyframes ablink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.arcade .thint{animation:none}}
+.arcade .ttop{position:absolute;top:auto;right:0;left:0;bottom:max(18px,env(safe-area-inset-bottom));justify-content:center;gap:4px;flex-wrap:nowrap}
+.arcade .ttop a{height:30px;padding:0 10px;font:700 12px "Pixelify Sans",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#cfd8f2;border-radius:6px;border:1px solid transparent}
+.arcade .ttop a.ct{border-color:rgba(255,255,255,.3)}
+.arcade .ttop a:hover{color:#f6d33c}
+@media(max-width:760px){.title.arcade{justify-content:center;background:#0b1640}.arcade .ttop a{padding:0 7px;font-size:11px}.arcade p.line{font-size:15px;padding:0 6px}}
+/* Leave sits top-right on phones, where the HUD is empty */
+@media(max-width:759px){#leaveBtn{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));height:40px;margin:0!important;z-index:6}}
 /* ---- slate (pause menu) + case */
 .slate,.case{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;display:none;-webkit-user-select:text;user-select:text}
 .slate{z-index:20;background:rgba(8,11,12,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -345,13 +367,17 @@ body.ending .hud,body.ending .bchat{display:none!important}
   <ul class="nlist" id="nList"></ul><div class="nmore"><button class="btn" type="button" id="nOlder" hidden>Show older notes</button></div></div>
 </section>
 <div class="volpop" id="volPop" hidden role="dialog" aria-label="Volume"><span>Volume</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"><button type="button" id="vMute">Sound off</button></div><aside class="vinyl" id="vinyl" hidden aria-label="Turntable"><div class="vtop"><b>Nat's playlist</b><button type="button" id="vX" aria-label="Close">×</button></div><div class="vtabs" role="tablist"><button type="button" role="tab" id="vtSp" aria-selected="true">Nat's playlist</button><button type="button" role="tab" id="vtRec" aria-selected="false">On the deck</button></div><div id="vSp"></div><div id="vRec" hidden><p id="vState"></p><div class="vctl"><button type="button" class="vplay" id="vPrev" aria-label="Previous record">‹</button><button type="button" class="vplay" id="vPlay" aria-label="Play or pause">▶</button><button type="button" class="vplay" id="vNext" aria-label="Next record">›</button></div><label class="vvol"><span aria-hidden="true">🔉</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"></label><a class="vsp" href="https://open.spotify.com/playlist/73VfPMgK62W8bLMmkBXWbc" target="_blank" rel="noopener">Nat's playlist ↗</a><ol id="vList"></ol></div></aside>
-<section class="title" id="title" aria-labelledby="hT">
- <nav class="ttop" aria-label="Main"><a href="#work" id="navWork">Work</a><a href="#bar" id="navBoard">The Bar</a><a href="#times" id="navTimes">Island Times</a><a class="ct" href="#contact" id="navContact">Contact</a></nav>
+<section class="title arcade" id="title" aria-labelledby="hT">
+ <canvas id="tSky" aria-hidden="true"></canvas>
+ <div class="ahi mono"><span>High score</span><b id="tScore">0/11 found</b></div>
+ <div class="amid">
  <p class="eyebrow mono">Nat Lim · Creative designer who builds</p>
  <h1 id="hT">nattylim</h1>
  <p class="line">Live sport graphics, films and AI visuals, plus the things I build after hours.</p>
- <div class="cta"><button class="btn pri" id="playBtn" type="button">Explore the island</button><a class="btn" href="#work" id="viewWork">View selected work</a></div>
- <p class="thint mono" id="tHint">Click to walk · Click anything to explore</p><script>if(matchMedia("(pointer:coarse)").matches)document.getElementById("tHint").textContent="Tap where you want to go"</script>
+ </div>
+ <div class="cta"><button class="astart" id="playBtn" type="button">Start game</button><a class="btn" href="#work" id="viewWork" hidden>View selected work</a></div>
+ <p class="thint mono" id="tHint">Click to continue</p><script>if(matchMedia("(pointer:coarse)").matches)document.getElementById("tHint").textContent="Tap to continue"</script>
+ <nav class="ttop" aria-label="Main"><a href="#work" id="navWork">Work</a><a href="#bar" id="navBoard">The Bar</a><a href="#times" id="navTimes">Island Times</a><a class="ct" href="#contact" id="navContact">Contact</a></nav>
 </section>
 <section class="slate" id="slate" role="dialog" aria-modal="true" aria-label="Menu">
  <div class="stop"><div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="works" id="tb-works">Works</button><button class="tab" role="tab" data-tab="map" id="tb-map">Map</button><button class="tab" role="tab" data-tab="about" id="tb-about">About</button><button class="tab" role="tab" data-tab="contact" id="tb-contact">Contact</button></div><button class="pill" id="sX" type="button" aria-label="Back to the island"><span class="xl">Back to island</span> <span aria-hidden="true">✕</span></button></div>
@@ -1401,6 +1427,28 @@ $('cCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.hr
 $('viewWork').onclick=e=>{e.preventDefault();openSlate('works')};$('navWork').onclick=e=>{e.preventDefault();openSlate('works')};
 $('navContact').onclick=e=>{e.preventDefault();openSlate('contact')};$('navBoard').onclick=e=>{e.preventDefault();goBar()};
 $('playBtn').onclick=startGame;
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tX2'))document.getElementById('tX').click()});
+$('title').addEventListener('click',e=>{if(e.target.closest('a,button'))return;startGame()});
+(function(){const c=$('tSky'),x=c.getContext('2d');let W=0,H=180,base=null,stars=[],hz=0,last=0;
+ function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+ function build(){W=Math.max(110,Math.min(440,Math.round(H*innerWidth/Math.max(1,innerHeight))));c.width=W;c.height=H;hz=Math.round(H*.66);
+  const b=document.createElement('canvas');b.width=W;b.height=hz;const g=b.getContext('2d'),r=rnd(7);
+  const band=['#0b1640','#0e1b4d','#12225a','#162a69','#1b3378'];for(let y=0;y<hz;y++){g.fillStyle=band[Math.min(4,Math.floor(y/hz*5))];g.fillRect(0,y,W,1)}
+  const cols=['#22408c','#2d52a6','#4069b8','#5f86c9','#8fb0e0'];
+  for(let y=0;y<hz;y++)for(let X=0;X<W;X++){const cy=hz*.85-(X/W)*hz*.75,d=Math.abs(y-cy)/(hz*.22),n=Math.sin(X*.21+y*.13)*.5+Math.sin(X*.07-y*.3)*.5+r()*.9;const v=(1-d)*1.6+n*.55-.3;if(v>.15){g.fillStyle=cols[Math.max(0,Math.min(4,Math.floor(v*2.2)))];g.fillRect(X,y,1,1)}}
+  const mx=Math.round(W*.84),my=24;g.fillStyle='#9fb2cf';for(let yy=-7;yy<=7;yy++)for(let xx=-7;xx<=7;xx++)if(xx*xx+yy*yy<=49)g.fillRect(mx+xx,my+yy,1,1);g.fillStyle='#7f92b3';[[-3,-2,2],[2,1,2],[-1,4,1],[3,-4,1]].forEach(([a,q,s])=>g.fillRect(mx+a,my+q,s,s));
+  g.fillStyle='#04060d';const pk=[[0,.72],[.08,.5],[.14,.62],[.24,.3],[.31,.55],[.38,.44],[.46,.78],[.6,.86],[.7,.6],[.78,.4],[.84,.52],[.9,.34],[.96,.6],[1,.7]];
+  for(let X=0;X<W;X++){const u=X/W;let k=0;while(k<pk.length-2&&pk[k+1][0]<u)k++;const[a0,h0]=pk[k],[a1,h1]=pk[k+1],t=(u-a0)/(a1-a0||1);const h=(h0+(h1-h0)*t)+(r()-.5)*.03;const top=Math.round(hz-(1-h)*hz*.42);g.fillRect(X,top,1,hz-top)}
+  base=b;stars=[];const n=Math.round(W*.45);for(let i=0;i<n;i++)stars.push([Math.floor(r()*W),Math.floor(r()*hz*.6),r()*6.28,r()<.15])}
+ function draw(t){x.drawImage(base,0,0);for(const[sx,sy,p,big]of stars){const a=Math.sin(t*1.7+p);if(a<-.55)continue;x.fillStyle=a>.6?'#ffffff':'#b9c8f0';x.fillRect(sx,sy,1,1);if(big&&a>.3){x.fillRect(sx-1,sy,3,1);x.fillRect(sx,sy-1,1,3)}}
+  x.fillStyle='#050a1e';x.fillRect(0,hz,W,H-hz);
+  for(let y=hz;y<H;y++){const src=hz-1-Math.floor((y-hz)*1.25);if(src<0)break;const dx=Math.round(Math.sin(t*2.4+y*.9)*(1+(y-hz)/14));x.globalAlpha=.55;x.drawImage(base,0,src,W,1,dx,y,W,1);x.globalAlpha=1}
+  x.fillStyle='rgba(5,10,30,.35)';x.fillRect(0,hz,W,H-hz);x.fillStyle='#8fb0e0';for(let i=0;i<W/18;i++){const lx=(i*37+Math.floor(t*6)*3)%W,ly=hz+2+((i*13)%(H-hz-3));if(Math.sin(t*3+i)>.4)x.fillRect(lx,ly,3,1)}}
+ function loop(ms){if(document.body.classList.contains('titled')&&!$('title').hidden){if(ms-last>110){last=ms;if(!base||Math.abs(c.width-Math.max(110,Math.min(440,Math.round(H*innerWidth/Math.max(1,innerHeight)))))>2)build();draw(ms/1000)}requestAnimationFrame(loop)}}
+ addEventListener('resize',()=>{base=null});
+ function score(){const g=$('gems'),m=g&&g.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(m)$('tScore').textContent=m[1]+'/'+m[2]+' found'}
+ score();setTimeout(score,600);requestAnimationFrame(loop);
+})();
 $('mBtn').onclick=()=>openSlate('works');
 $('iF').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();slateShow(a.dataset.tab);$('slate').scrollTop=0;if(location.hash!=='#contact')history.pushState(null,'','#contact')});$('sBtn').onclick=e=>{audioInit();const pp=$('volPop');if(!pp.hidden){pp.hidden=true;return}const r=$('sBtn').getBoundingClientRect();pp.style.top=(r.bottom+8)+'px';pp.style.right=Math.max(8,innerWidth-r.right)+'px';pp.hidden=false;setVol(VOL)};$('vMute').onclick=()=>{audioInit();setMute(!muted);$('vMute').textContent=muted?'Sound on':'Sound off'};document.querySelectorAll('.volR').forEach(r=>r.addEventListener('input',()=>{audioInit();setVol(r.value/100)}));addEventListener('pointerdown',e=>{const pp=$('volPop');if(!pp.hidden&&!pp.contains(e.target)&&e.target!==$('sBtn'))pp.hidden=true});setVol(VOL);
 document.querySelector('.travel').addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;closeSlate();startGame();setTimeout(()=>{dlg=null;path=[];pathAct=null;if(state==='card')state='play';flyTo(b.dataset.fly)},250)});
@@ -1668,6 +1716,7 @@ requestAnimationFrame(loop);
 .trow input{font:16px Georgia,serif;padding:10px 12px;border:2px solid #1a1a1a;background:#fff8ec;color:#1a1a1a;min-width:0;width:min(320px,100%)}
 .tgo{font:15px/1 "Pixelify Sans",ui-monospace,monospace;background:#b3261e;color:#fff8ec;padding:12px 18px;border:2px solid #1a1a1a}
 .tmsg{min-height:1.4em;margin:10px 0 0!important;font-style:italic}
+.tclose{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:18px;padding:14px;border:2px solid #1a1a1a;font:15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.06em;color:#1a1a1a}.tclose:hover,.tclose:focus-visible{background:#1a1a1a;color:#fff8ec}@media print{.tclose{display:none!important}}
 .tfoot{margin-top:16px;font:13px/1.5 Georgia,serif;color:#5a554b;text-align:center}
 @media (max-width:760px){.tpaper{padding:14px 16px 22px}.tlead,.tgrid{grid-template-columns:1fr}.tgrid article{padding:18px 0 0;border-left:0;border-top:1px solid #1a1a1a;margin-top:18px}.tgrid article:first-child{margin-top:0;border-top:0;padding-top:0}.th{font-size:26px}.tmeta{flex-direction:column;gap:4px;text-align:center}}
 </style>
@@ -1679,7 +1728,7 @@ requestAnimationFrame(loop);
   <nav class="tpager" aria-label="More issues"><button class="tpg" id="tPrev" type="button"><span class="tpd">← Older issue</span><span class="tpi" id="tPrevI"></span></button><button class="tpg tpn" id="tNext" type="button"><span class="tpd">Newer issue →</span><span class="tpi" id="tNextI"></span></button></nav>
   <nav class="tarch" id="tArch" aria-label="Archive" hidden></nav>
   <form class="tsubbox" id="tForm" novalidate><h3>Get it every Monday</h3><p>One short email a week with the new paper. Nothing else. Unsubscribe anytime.</p><div class="trow"><input id="tEmail" type="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email" required><button class="tgo" type="submit">Subscribe</button></div><p class="tmsg" id="tMsg" role="status" aria-live="polite"></p></form>
-  <footer class="tfoot">Put together by Nat Lim. Illustrations are original. Every campaign belongs to its brand and agency. Any original shown here is the official post, embedded, and each story links to its source.</footer>
+  <footer class="tfoot">Put together by Nat Lim. Illustrations are original. Every campaign belongs to its brand and agency. Any original shown here is the official post, embedded, and each story links to its source.</footer><button class="tclose" id="tX2" type="button">Close the paper ✕</button>
  </div>
 </section>
 <script>
