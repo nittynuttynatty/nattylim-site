@@ -100,6 +100,10 @@ body.titled .hud{opacity:0;visibility:hidden}
 .arcade h1{color:#fff7e6;text-shadow:4px 4px 0 #000}
 .arcade p.line{margin:16px auto 0;max-width:520px;font-size:clamp(15px,1.8vw,19px);color:#dfe7ff}
 .arcade .cta{flex-direction:column;align-items:center;gap:6px;margin-top:clamp(30px,7vh,64px)}
+.arcade .cta .btn{flex:none;height:54px;padding:0 22px;border-radius:8px;font-size:clamp(17px,1.7vw,21px);letter-spacing:.03em;background:#fff7e6;border-color:#fff7e6;color:#0b1640;text-shadow:none;box-shadow:4px 4px 0 #000}
+.arcade .cta .btn:hover,.arcade .cta .btn:focus-visible{background:#f6d33c;border-color:#f6d33c}
+@media(min-width:761px){.arcade .cta{flex-direction:row;justify-content:center;gap:12px 36px}.arcade .thint{margin-top:16px}}
+@media(max-width:760px){.arcade .cta{gap:16px}.arcade .thint{margin-top:18px}}
 .astart{all:unset;cursor:pointer;font:700 clamp(38px,6.4vw,76px)/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#f6d33c;text-shadow:4px 4px 0 #000;padding:4px 10px}
 .astart:hover,.astart:focus-visible{color:#fff36b;outline:none;transform:translateY(-1px)}
 .arcade .thint{margin:4px 0 0;color:#fff;font:700 clamp(15px,1.9vw,22px) "Pixelify Sans",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;animation:ablink 1.1s steps(1) infinite}
@@ -291,7 +295,7 @@ body.titled .hud{opacity:0;visibility:hidden}
 @media(min-width:760px){body.snug.vlow .dlg{bottom:calc(var(--hb) + 136px)}body.snug.vlow .prompt{display:none}body.snug .vinyl{left:auto;right:var(--vr);top:var(--vt);bottom:auto;transform:none}}
 @media(max-width:759px){.vinyl{left:12px;right:12px;max-width:none;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 56px)}#vState{max-width:none;flex:1}.vinyl #vRec{flex:1}}
 
-.volpop{position:fixed;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(14,18,20,.95);border:1px solid rgba(243,236,216,.38);border-radius:12px;padding:10px 12px;color:#f3ecd8;font-size:13px}.volpop[hidden]{display:none}.volpop input,.vvol input{width:120px;accent-color:#1db954}.volpop button{background:none;border:1px solid rgba(243,236,216,.38);color:inherit;font:inherit;border-radius:8px;padding:4px 8px;cursor:pointer}.vvol{display:flex;align-items:center;gap:4px;font-size:13px}.vvol input{width:80px}.vsp{color:#1db954;font-size:12px;white-space:nowrap}#sBtn.off{opacity:.55;text-decoration:line-through}
+.volpop{position:fixed;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(14,18,20,.95);border:1px solid rgba(243,236,216,.38);border-radius:12px;padding:10px 12px;color:#f3ecd8;font-size:13px}.volpop[hidden]{display:none}.volpop input,.vvol input{width:120px;accent-color:#1db954}.vvol{display:flex;align-items:center;gap:4px;font-size:13px}.vvol input{width:80px}.vsp{color:#1db954;font-size:12px;white-space:nowrap}#sBtn{white-space:nowrap}#sBtn.off{color:var(--mute)}
 .vinyl.live{flex-direction:column;align-items:stretch;gap:8px;width:340px;max-width:calc(100vw - 24px);padding:10px;background:#1db954;border:0;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .vinyl.live .vtop{order:0;display:flex;justify-content:space-between;align-items:center}.vinyl.live .vtop b{display:block!important;color:#0b0b0b;font-size:14px;letter-spacing:.02em}.vinyl.live .vtop button{background:rgba(0,0,0,.18);color:#0b0b0b;border:0;border-radius:50%;cursor:pointer}
 .vinyl.live #vSp{width:100%!important;max-width:none!important}.vinyl.live #vSp iframe{height:352px!important;border-radius:10px}
@@ -344,7 +348,7 @@ body.ending .hud,body.ending .bchat{display:none!important}
 <canvas id="scr" width="240" height="216" tabindex="0" role="img" aria-label="nattylim: a top-down pixel game version of Nat Lim's portfolio. Click or tap to walk, and click anything to explore."></canvas>
 <div class="hud" id="hud">
  <div class="tl"><div class="who pnl"><b>NAT LIM</b><span>Creative designer who builds</span><div class="gems mono" id="gems" aria-live="polite"></div></div></div>
- <div class="tr"><div class="mini"><canvas id="mini" width="72" height="72" aria-hidden="true"></canvas><b>N</b></div><div class="quest pnl"><span class="mono">Quest</span><b id="quest"></b></div><nav class="nav" aria-label="Quick travel"><button class="hb pnl" id="nHome" type="button">Home</button><button class="hb pnl" id="nBar" type="button">The Bar</button><button class="hb pnl" id="nWorks" type="button">Works</button><button class="hb pnl" id="nTimes" type="button">Times</button><button class="hb pnl" id="sBtn" type="button" aria-label="Sound on or off">♪</button></nav></div>
+ <div class="tr"><div class="mini"><canvas id="mini" width="72" height="72" aria-hidden="true"></canvas><b>N</b></div><div class="quest pnl"><span class="mono">Quest</span><b id="quest"></b></div><nav class="nav" aria-label="Quick travel"><button class="hb pnl" id="nHome" type="button">Home</button><button class="hb pnl" id="nBar" type="button">The Bar</button><button class="hb pnl" id="nWorks" type="button">Works</button><button class="hb pnl" id="nTimes" type="button">Times</button><button class="hb pnl" id="sBtn" type="button" aria-label="Sound" aria-pressed="false">♪ Off</button></nav></div>
  <button class="prompt pnl off" id="prompt" type="button"><i id="pK">A</i><span id="pT"></span></button>
  <div class="br"><button class="hb leave" id="leaveBtn" type="button" hidden>Leave house <span aria-hidden="true">↓</span></button><button class="hb pnl" id="mBtn" type="button">Menu <kbd>Enter</kbd></button></div>
  <div class="area" id="area" aria-live="polite"><b id="aT"></b><span id="aS"></span></div>
@@ -366,7 +370,7 @@ body.ending .hud,body.ending .bchat{display:none!important}
   <p class="tnote" id="nNote" hidden></p>
   <ul class="nlist" id="nList"></ul><div class="nmore"><button class="btn" type="button" id="nOlder" hidden>Show older notes</button></div></div>
 </section>
-<div class="volpop" id="volPop" hidden role="dialog" aria-label="Volume"><span>Volume</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"><button type="button" id="vMute">Sound off</button></div><aside class="vinyl" id="vinyl" hidden aria-label="Turntable"><div class="vtop"><b>Nat's playlist</b><button type="button" id="vX" aria-label="Close">×</button></div><div class="vtabs" role="tablist"><button type="button" role="tab" id="vtSp" aria-selected="true">Nat's playlist</button><button type="button" role="tab" id="vtRec" aria-selected="false">On the deck</button></div><div id="vSp"></div><div id="vRec" hidden><p id="vState"></p><div class="vctl"><button type="button" class="vplay" id="vPrev" aria-label="Previous record">‹</button><button type="button" class="vplay" id="vPlay" aria-label="Play or pause">▶</button><button type="button" class="vplay" id="vNext" aria-label="Next record">›</button></div><label class="vvol"><span aria-hidden="true">🔉</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"></label><a class="vsp" href="https://open.spotify.com/playlist/73VfPMgK62W8bLMmkBXWbc" target="_blank" rel="noopener">Nat's playlist ↗</a><ol id="vList"></ol></div></aside>
+<div class="volpop" id="volPop" hidden role="dialog" aria-label="Volume"><span>Volume</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"></div><aside class="vinyl" id="vinyl" hidden aria-label="Turntable"><div class="vtop"><b>Nat's playlist</b><button type="button" id="vX" aria-label="Close">×</button></div><div class="vtabs" role="tablist"><button type="button" role="tab" id="vtSp" aria-selected="true">Nat's playlist</button><button type="button" role="tab" id="vtRec" aria-selected="false">On the deck</button></div><div id="vSp"></div><div id="vRec" hidden><p id="vState"></p><div class="vctl"><button type="button" class="vplay" id="vPrev" aria-label="Previous record">‹</button><button type="button" class="vplay" id="vPlay" aria-label="Play or pause">▶</button><button type="button" class="vplay" id="vNext" aria-label="Next record">›</button></div><label class="vvol"><span aria-hidden="true">🔉</span><input type="range" class="volR" min="0" max="100" step="1" aria-label="Volume"></label><a class="vsp" href="https://open.spotify.com/playlist/73VfPMgK62W8bLMmkBXWbc" target="_blank" rel="noopener">Nat's playlist ↗</a><ol id="vList"></ol></div></aside>
 <section class="title arcade" id="title" aria-labelledby="hT">
  <canvas id="tSky" aria-hidden="true"></canvas>
  <div class="ahi mono"><span>High score</span><b id="tScore">0/11 found</b></div>
@@ -375,7 +379,7 @@ body.ending .hud,body.ending .bchat{display:none!important}
  <h1 id="hT">nattylim</h1>
  <p class="line">Live sport graphics, films and AI visuals, plus the things I build after hours.</p>
  </div>
- <div class="cta"><button class="astart" id="playBtn" type="button">Start game</button><a class="btn" href="#work" id="viewWork" hidden>View selected work</a></div>
+ <div class="cta"><button class="astart" id="playBtn" type="button">Start game</button><a class="btn" href="#work" id="viewWork">View selected work</a></div>
  <p class="thint mono" id="tHint">Click to continue</p><script>if(matchMedia("(pointer:coarse)").matches)document.getElementById("tHint").textContent="Tap to continue"</script>
  <nav class="ttop" aria-label="Main"><a href="#work" id="navWork">Work</a><a href="#bar" id="navBoard">The Bar</a><a href="#times" id="navTimes">Island Times</a><a class="ct" href="#contact" id="navContact">Contact</a></nav>
 </section>
@@ -1038,10 +1042,10 @@ const SUB={s5:'RECENT WORK · SINGAPORE, FOR SYDNEY',sgworks:'FOX SPORTS ASIA + 
 const PARENT={};
 // ---------------- state
 let me={lv:1,xp:0,hp:42,max:42,kopi:3,beat:new Set(),wins:0};
-let found=new Set(),seen=new Set(),catN=0,state='boot',map='world',P={tx:7,ty:10,x:0,y:0,dir:'down',moving:false,step:0,turn:0,walk:0},t=0,muted=false;
-const save=()=>{try{localStorage.setItem('nl-rpg',JSON.stringify({me:{...me,beat:[...me.beat]},seen:[...seen],found:[...found],map,tx:P.tx,ty:P.ty,dir:P.dir,pal:palI,muted}))}catch(e){}};
+let found=new Set(),seen=new Set(),catN=0,state='boot',map='world',P={tx:7,ty:10,x:0,y:0,dir:'down',moving:false,step:0,turn:0,walk:0},t=0,muted=true;
+const save=()=>{try{localStorage.setItem('nl-rpg',JSON.stringify({me:{...me,beat:[...me.beat]},seen:[...seen],found:[...found],map,tx:P.tx,ty:P.ty,dir:P.dir,pal:palI,snd:!muted}))}catch(e){}};
 let SAVE=null;try{SAVE=JSON.parse(localStorage.getItem('nl-rpg')||'null')}catch(e){}
-if(SAVE){setPal(SAVE.pal||0);muted=!!SAVE.muted}
+if(SAVE){setPal(SAVE.pal||0);muted=!SAVE.snd}
 const place=(m,x,y,d)=>{P.sit=null;(MAPS[m].ents||[]).forEach(e=>{if(e.roam){e.dead=false;e.home=e.home||[e.x,e.y];e.x=e.home[0];e.y=e.home[1]}});map=m;P.tx=x;P.ty=y;P.x=x*TS;P.y=y*TS;P.dir=d||P.dir;P.moving=false};
 goHome();
 // ---------------- input
@@ -1065,7 +1069,9 @@ const heldDir=()=>['up','down','left','right'].filter(k=>held[k]).pop();
 let AC=null,master=null;
 let VOL=.5;try{const v=parseFloat(localStorage.getItem('nlVol'));if(v>=0&&v<=1)VOL=v}catch(e){}
 const gainV=()=>muted?0:VOL*.3;
-function setVol(v){VOL=Math.max(0,Math.min(1,v));try{localStorage.setItem('nlVol',VOL)}catch(e){}if(VOL>0&&muted){muted=false;save()}if(master)master.gain.value=gainV();document.querySelectorAll('.volR').forEach(r=>{if(+r.value!==Math.round(VOL*100))r.value=Math.round(VOL*100)});$('sBtn').classList.toggle('off',muted||VOL===0)}
+function setVol(v){VOL=Math.max(0,Math.min(1,v));try{localStorage.setItem('nlVol',VOL)}catch(e){}if(master)master.gain.value=gainV();document.querySelectorAll('.volR').forEach(r=>{if(+r.value!==Math.round(VOL*100))r.value=Math.round(VOL*100)});showSound()}
+const silent=()=>muted||VOL===0;
+function showSound(){const b=$('sBtn'),on=!silent();b.classList.toggle('off',!on);b.textContent=on?'♪ On':'♪ Off';b.setAttribute('aria-pressed',on);b.title=on?'Turn sound off (M)':'Turn sound on (M)'}
 function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=gainV();master.connect(AC.destination)}catch(e){}}
 function tone(f,d,dl=0,type='square',v=.06){if(!AC)return;const t0=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(v,t0);g.gain.setValueAtTime(v,t0+d*.7);g.gain.linearRampToValueAtTime(0,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.02)}
 const mf=n=>440*Math.pow(2,(n-69)/12);
@@ -1082,7 +1088,9 @@ function music(){if(!AC||muted||state==='title'||state==='boot')return;const now
  BEAT=(state==='battle'||state==='enc')?.105:.16;
  while(mNext<now+.25){const n=LEAD[mStep%LEAD.length];if(n)tone(mf(n),BEAT*.85,mNext-now,'square',.028);if(mStep%2===0){const b=BASS[(mStep/2|0)%BASS.length];tone(mf(b),BEAT*1.8,mNext-now,'triangle',.07)}mStep++;mNext+=BEAT}}
 setInterval(music,80);
-function setMute(v){muted=v;if(!v&&VOL===0)VOL=.5;if(master)master.gain.value=gainV();save();$('sBtn').classList.toggle('off',muted);toast(muted?'SOUND OFF':'SOUND ON')}
+let muteAt=0;
+function setMute(v){muted=v;muteAt=Date.now();setVol(!v&&VOL===0?.5:VOL);save();if(v)$('volPop').hidden=true;
+ if(spCtl)try{if(v)spCtl.pause();else if(map==='home'&&!$('vinyl').hidden)spCtl.resume()}catch(x){}if(v)spWant=false;toast(muted?'SOUND OFF':'SOUND ON')}
 // ---------------- text & dialog
 const GL={A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[28,18,17,17,17,18,28],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,17,25,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
  '0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],'2':[14,17,1,2,4,8,31],'3':[31,2,4,2,1,17,14],'4':[2,6,10,18,31,2,2],'5':[31,16,30,1,1,17,14],'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],
@@ -1108,7 +1116,7 @@ let menu=null;// {i, view:'main'|'log'|'detail', li, top}
 const MENU=['WORK LOG','MAP','PALETTE','SOUND','ALL WORK','CLOSE'];
 function menuUpdate(p){if(menu.view==='main'){if(p==='up'){menu.i=(menu.i+MENU.length-1)%MENU.length;sfx('blip')}if(p==='down'){menu.i=(menu.i+1)%MENU.length;sfx('blip')}
   if(p==='b'||p==='start'){menu=null;sfx('sel');return}
-  if(p==='a'){sfx('sel');const it=MENU[menu.i];if(it==='WORK LOG'){menu.view='log';menu.li=0;menu.top=0}else if(it==='MAP'){menu.view='map'}else if(it==='PALETTE'){setPal(palI+1);save();toast('PALETTE: '+PALS[palI][0].toUpperCase())}else if(it==='SOUND'){setMute(!muted)}else if(it==='ALL WORK'){menu=null;openList()}else menu=null}return}
+  if(p==='a'){sfx('sel');const it=MENU[menu.i];if(it==='WORK LOG'){menu.view='log';menu.li=0;menu.top=0}else if(it==='MAP'){menu.view='map'}else if(it==='PALETTE'){setPal(palI+1);save();toast('PALETTE: '+PALS[palI][0].toUpperCase())}else if(it==='SOUND'){setMute(!silent())}else if(it==='ALL WORK'){menu=null;openList()}else menu=null}return}
  if(menu.view==='map'){if(p==='a'||p==='b'||p==='start'){menu.view='main';sfx('sel')}return}
  if(menu.view==='log'){const n=WORKS.length;if(p==='up'&&menu.li>0){menu.li--;sfx('blip')}if(p==='down'&&menu.li<n-1){menu.li++;sfx('blip')}menu.top=Math.min(Math.max(menu.top,menu.li-11),menu.li);
   if(p==='b'){menu.view='main';sfx('sel')}if(p==='a'){const w=WORKS[menu.li];sfx('sel');if(found.has(w.id))openCard(w.id);else say(['Not found yet.','It is in the '+w.w.replace(/,.*/,'').toUpperCase()+'.'])}}}
@@ -1129,7 +1137,7 @@ function doFade(cb){fadeDir=1;fadeCb=cb}
 function warp(to,x,y,d){doFade(()=>{place(to,x,y,d);save()})}
 const lines0=e=>{const l=typeof e.talk==='function'?e.talk():e.talk;return Array.isArray(l)?l:[]};
 function interact(eo){const[dx,dy]=DIRS[P.dir];let x=P.tx+dx,y=P.ty+dy;if(!eo&&P.sit&&P.sit.cx!=null){const[sx2,sy2]=DIRS[P.sit.face];x=P.sit.cx+sx2;y=P.sit.cy+sy2}if(!eo){const sf=(M().facs||[]).find(f=>f.k==='stand');if(sf&&x>=sf.x&&x<=sf.x+1&&y>=sf.y&&y<=sf.y+1){openTimes();return}}const e=eo||entAt(x,y);
- if(e){if(e.enemy){startBattle(e);return}if(e.heal){me.hp=me.max;me.kopi=3;save()}if(e.spr==='uncle'&&!seen.has('uncle')){seen.add('uncle');save()}if(e.face){e.face={up:'down',down:'up',left:'right',right:'left'}[P.dir]}if(e.seat||e.sit||e.draw==='togo'||e.draw==='cushions'||e.draw==='chair2'){const w=e.w||1,co=w>1?Math.min(w-1,Math.max(0,P.tx-e.x)):0;P.sit={cx:e.x+co,cy:e.y,x:e.x*TS+co*TS,y:e.y*TS-(e.sy!=null?e.sy:e.draw==='togo'?2:e.draw==='chair2'?3:4),face:e.sface||(e.draw==='togo'?'up':'down')};if(lines0(e).length)say(lines0(e));return}if(e.vinyl){audioInit();showVinyl(true);if(EMBED_OK){spWant=true;if(spCtl)spCtl.play();say(['Nat\'s playlist is on. Skip to any song.']);return}if(!vinyl){vinyl=true;if(muted)setMute(false);vShowTab('rec')}say(['Needle down. City pop, of course.']);return}if(e.records){showVinyl(true)}if(e.play){openVbox(e.play,e.poster,e.cap);return}if(e.pics){openPics(e.pics);return}if(e.cheer){doCheer();return}if(e.open==='notes'){openNotes();return}if(e.open){openSlate(e.open);return}let lines=typeof e.talk==='function'?e.talk():e.talk;
+ if(e){if(e.enemy){startBattle(e);return}if(e.heal){me.hp=me.max;me.kopi=3;save()}if(e.spr==='uncle'&&!seen.has('uncle')){seen.add('uncle');save()}if(e.face){e.face={up:'down',down:'up',left:'right',right:'left'}[P.dir]}if(e.seat||e.sit||e.draw==='togo'||e.draw==='cushions'||e.draw==='chair2'){const w=e.w||1,co=w>1?Math.min(w-1,Math.max(0,P.tx-e.x)):0;P.sit={cx:e.x+co,cy:e.y,x:e.x*TS+co*TS,y:e.y*TS-(e.sy!=null?e.sy:e.draw==='togo'?2:e.draw==='chair2'?3:4),face:e.sface||(e.draw==='togo'?'up':'down')};if(lines0(e).length)say(lines0(e));return}if(e.vinyl){audioInit();showVinyl(true);if(EMBED_OK){spWant=true;if(muted)setMute(false);if(spCtl)spCtl.play();say(['Nat\'s playlist is on. Skip to any song.']);return}if(!vinyl){vinyl=true;if(muted)setMute(false);vShowTab('rec')}say(['Needle down. City pop, of course.']);return}if(e.records){showVinyl(true)}if(e.play){openVbox(e.play,e.poster,e.cap);return}if(e.pics){openPics(e.pics);return}if(e.cheer){doCheer();return}if(e.open==='notes'){openNotes();return}if(e.open){openSlate(e.open);return}let lines=typeof e.talk==='function'?e.talk():e.talk;
   if(lines&&lines.ask){say([lines.ask],{ask:true,yes:lines.yes,choices:lines.choices,pick:lines.pick});return}
   if(e.item){const id=e.item;if(!found.has(id)){found.add(id);save();openCard(id,()=>{toast('FOUND '+found.size+'/'+WORKS.length);if(found.size===WORKS.length)setTimeout(()=>{sfx('done');say(['ALL '+WORKS.length+' WORKS FOUND!','Thanks for visiting the island.'],{onEnd:startEnding})},200)})}else openCard(id);return}
   say(lines);return}
@@ -1143,13 +1151,13 @@ function step(){t++;const p=pressQ.shift();
  if(toastT>0)toastT--;
  if(state==='boot')return;
  if(fadeDir){fade+=fadeDir*.12;if(fade>=1){fade=1;fadeDir=-1;fadeCb&&fadeCb();fadeCb=null}if(fade<=0){fade=0;fadeDir=0}return}
- if(state==='title'){if(p&&p!=='sound'){sfx('sel');found=new Set();seen=new Set();path=[];save();goHome();doFade(()=>{state='play';say([(matchMedia('(pointer:coarse)').matches?"Hi, I'm Nat! This island is my portfolio. 11 works are hiding around it. Tap anything to explore, and start at my house.":"Hi, I'm Nat! This island is my portfolio. 11 works are hiding around it. Click anything to explore, and start at my house.")])})}if(p==='sound')setMute(!muted);return}
+ if(state==='title'){if(p&&p!=='sound'){sfx('sel');found=new Set();seen=new Set();path=[];save();goHome();doFade(()=>{state='play';say([(matchMedia('(pointer:coarse)').matches?"Hi, I'm Nat! This island is my portfolio. 11 works are hiding around it. Tap anything to explore, and start at my house.":"Hi, I'm Nat! This island is my portfolio. 11 works are hiding around it. Click anything to explore, and start at my house.")])})}if(p==='sound')setMute(!silent());return}
  if(state==='card')return;
  if(state==='enc'){if(--encT<=0){state='battle';say([B.d.name+' appeared!',B.d.intro],{onEnd:()=>{B.mode='menu'}})}return}
  if(state==='battle'){battleStep(p);return}
  if(state==='end'){endT++;document.body.classList.add('ending');$('endUI').hidden=endT<150;return}
  if(state==='fly'){flyT++;if(flyT===150){const d=flyDest;doFade(()=>{document.body.classList.remove('flying');if(d==='nz')place('nz',POS.nz.plane[0],POS.nz.plane[1]-1,'up');else place('world',POS.world.plane[0],POS.world.plane[1]-1,'up');lastMap='';state='play';save();showArea(d==='nz'?'Auckland':'Singapore',d==='nz'?'Where the broadcast work began':'Home')})}return}
- if(p==='sound'){setMute(!muted);return}
+ if(p==='sound'){setMute(!silent());return}
  if(dlg){dlgUpdate(p);return}
  if(menu){menuUpdate(p);return}
  if(p==='start'){openSlate('works');return}
@@ -1450,7 +1458,7 @@ $('title').addEventListener('click',e=>{if(e.target.closest('a,button'))return;s
  score();setTimeout(score,600);requestAnimationFrame(loop);
 })();
 $('mBtn').onclick=()=>openSlate('works');
-$('iF').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();slateShow(a.dataset.tab);$('slate').scrollTop=0;if(location.hash!=='#contact')history.pushState(null,'','#contact')});$('sBtn').onclick=e=>{audioInit();const pp=$('volPop');if(!pp.hidden){pp.hidden=true;return}const r=$('sBtn').getBoundingClientRect();pp.style.top=(r.bottom+8)+'px';pp.style.right=Math.max(8,innerWidth-r.right)+'px';pp.hidden=false;setVol(VOL)};$('vMute').onclick=()=>{audioInit();setMute(!muted);$('vMute').textContent=muted?'Sound on':'Sound off'};document.querySelectorAll('.volR').forEach(r=>r.addEventListener('input',()=>{audioInit();setVol(r.value/100)}));addEventListener('pointerdown',e=>{const pp=$('volPop');if(!pp.hidden&&!pp.contains(e.target)&&e.target!==$('sBtn'))pp.hidden=true});setVol(VOL);
+$('iF').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();slateShow(a.dataset.tab);$('slate').scrollTop=0;if(location.hash!=='#contact')history.pushState(null,'','#contact')});$('sBtn').onclick=e=>{audioInit();setMute(!silent());if(muted)return;const pp=$('volPop'),r=$('sBtn').getBoundingClientRect();const low=r.bottom+60>innerHeight;pp.style.top=low?'auto':(r.bottom+8)+'px';pp.style.bottom=low?(innerHeight-r.top+8)+'px':'auto';pp.style.right=Math.max(8,innerWidth-r.right)+'px';pp.hidden=false;volHide()};let volT=0;function volHide(){clearTimeout(volT);volT=setTimeout(()=>$('volPop').hidden=true,4000)}document.querySelectorAll('.volR').forEach(r=>r.addEventListener('input',()=>{audioInit();volHide();if(muted&&+r.value>0)setMute(false);setVol(r.value/100)}));addEventListener('pointerdown',e=>{const pp=$('volPop');if(!pp.hidden&&!pp.contains(e.target)&&e.target!==$('sBtn'))pp.hidden=true});setVol(VOL);
 document.querySelector('.travel').addEventListener('click',e=>{const b=e.target.closest('[data-fly]');if(!b)return;closeSlate();startGame();setTimeout(()=>{dlg=null;path=[];pathAct=null;if(state==='card')state='play';flyTo(b.dataset.fly)},250)});
 $('prompt').onclick=()=>{audioInit();pressQ.push('a')};
 $('dlgEl').addEventListener('click',e=>{if(e.target.closest('#dSkip')){pressQ.push('start');return}const a=e.target.closest('[data-a]');if(a){if(dlg)dlg.sel=+a.dataset.a;pressQ.push('a');return}pressQ.push('a')});
@@ -1614,7 +1622,7 @@ function vShowTab(k){vTab=k;$('vtSp').setAttribute('aria-selected',k==='sp');$('
  else spOn=false;drawRecs();$('vPlay').textContent=vinyl?'❚❚':'▶'}
 $('vtSp').onclick=()=>vShowTab('sp');$('vtRec').onclick=()=>vShowTab('rec');
 let spCtl=null,spWant=false;
-function spInit(){if(spCtl||!EMBED_OK)return;$('vSp').innerHTML='<div id="spEl"></div>';window.onSpotifyIframeApiReady=API=>{API.createController($('spEl'),{uri:'spotify:playlist:'+PLAYLIST,width:'100%',height:80},c=>{spCtl=c;c.addListener('ready',()=>{if(spWant)c.play()})})};const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc)}
+function spInit(){if(spCtl||!EMBED_OK)return;$('vSp').innerHTML='<div id="spEl"></div>';window.onSpotifyIframeApiReady=API=>{API.createController($('spEl'),{uri:'spotify:playlist:'+PLAYLIST,width:'100%',height:80},c=>{spCtl=c;c.addListener('ready',()=>{if(spWant)c.play()});c.addListener('playback_update',e=>{if(muted&&e.data&&!e.data.isPaused&&Date.now()-muteAt>1500)setMute(false)})})};const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc)}
 function showVinyl(v,quiet){$('vinyl').hidden=!v;$('vinyl').classList.toggle('vhide',!!quiet&&!!v);if(!v)return;if(EMBED_OK){$('vinyl').classList.add('live');vinyl=false;spOn=true;spInit();return}vShowTab('rec')}
 function homeMusic(){if(!EMBED_OK){audioInit();if(!vinyl){vinyl=true;mStep=0}return}showVinyl(true,true);spWant=true;if(spCtl)spCtl.play()}
 $('vX').onclick=()=>{$('vinyl').hidden=true;spOn=false;spWant=false;vinyl=false;if(spCtl)try{spCtl.pause()}catch(x){}drawRecs();$('vPlay').textContent='▶';toast('MUSIC OFF')};
